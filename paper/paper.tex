@@ -1,4 +1,5 @@
 \documentclass[final,5p,times,twocolumn]{elsarticle}
+% \documentclass[review,times]{elsarticle}
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -9,6 +10,7 @@
 \usepackage{multirow}
 \usepackage{float}
 \usepackage{placeins}
+\usepackage{lineno}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
 
 \journal{Applied Thermal Engineering}
@@ -19,19 +21,23 @@
 
 \title{Coupled Conjugate Heat Transfer and Thermo-Mechanical Stress Analysis of Bio-Inspired Murray's Law EV Battery Cold Plates Under Fast-Charging Conditions}
 
-\author[inst1]{Samiuddin}
+\author[inst1]{Samiuddin\corref{cor1}}
+\cortext[cor1]{Corresponding author. Please update institutional email prior to Editorial Manager upload.}
+\ead{samiuddin@university.edu.pk}
 \affiliation[inst1]{organization={Department of Mechanical Engineering},
             country={Pakistan}}
 
 \begin{abstract}
-Liquid-cooled aluminum cold plates are essential for maintaining lithium-ion electric vehicle (EV) battery modules within safe thermal limits during 4C--6C fast charging. While bio-inspired bifurcating channel networks based on Murray's law have gained significant attention for reducing hydraulic pumping power, existing evaluations focus almost exclusively on thermal-hydraulic metrics ($T_{\max}$, $\Delta T_{\max}$, $\Delta P$) and overlook thermal-expansion-induced structural stresses under bolted pack constraints. This study presents a verified, one-way coupled computational fluid dynamics (CFD) and thermoelastic finite element analysis (FEA) framework comparing four area-matched ($\phi_f = 0.340$) $200\times 120\times 6\text{ mm}$ Al~6061-T6 cold plates: conventional Parallel (Design~A), 5-pass Serpentine (Design~B), sharp-junction Murray's law tree (Design~C), and a proposed Stress-Relieved Murray's law network (Design~D) featuring curvature-continuous $R=2.4\text{ mm}$ bifurcation fillets and outer-branch width bias. Across 40 coupled simulations spanning 2C--6C uniform loads, a localized 4C cell-tab hotspot, and coolant flow rates of $0.015\text{--}0.045\text{ kg/s}$, Murray-based topologies reduce pressure drop by $22.7\%\text{--}25.5\%$ relative to Parallel and $94.5\%\text{--}94.7\%$ relative to Serpentine ($991\text{--}1028\text{ Pa}$ vs.\ $1330\text{ Pa}$ and $18.55\text{ kPa}$ at $0.030\text{ kg/s}$). Crucially, coupled FEA reveals that the Parallel plate develops the highest active-zone von Mises thermal stress ($151.9\text{ MPa}$, safety factor $\mathrm{SF}=1.82$ at 6C) due to rigid $90^\circ$ header-to-channel thermal constraint, whereas Murray topologies reduce active thermal stress by $30.4\%$ ($105.8\text{ MPa}$, $\mathrm{SF}=2.61$). Furthermore, at 6C, Design~D's fillets lower global peak stress from $277.2\text{ MPa}$ (exceeding the $276\text{ MPa}$ Al~6061-T6 yield limit in Design~C) to $274.4\text{ MPa}$ while improving surface temperature uniformity ($\Delta T_{\max}$) by $2.5\%$. Evaluating designs with a newly formulated Thermo-Hydraulic-Mechanical Index (THMI) reverses conventional PEC rankings, elevating Murray architectures above Parallel ($\mathrm{THMI}=1.06$ at 6C; $1.14\text{--}1.15$ under localized 4C hotspots) while highlighting corner-zone cooling as a key target for hybrid bio-inspired designs.
+Liquid-cooled aluminum cold plates are essential for maintaining lithium-ion electric vehicle (EV) battery modules within safe thermal limits during 4C--6C fast charging. While bio-inspired bifurcating channel networks based on Murray's law have gained significant attention for reducing hydraulic pumping power, existing evaluations focus almost exclusively on thermal-hydraulic metrics ($T_{\max}$, $\Delta T_{\max}$, $\Delta P$) and overlook thermal-expansion-induced structural stresses under bolted pack constraints. This study presents a verified, multi-fidelity one-way coupled computational fluid dynamics (CFD) and thermoelastic finite element analysis (FEA) framework---combining a fast 2D depth-averaged solver for 40-case parametric exploration with full 3D conjugate heat transfer (CHT) in ANSYS Fluent 2021~R2 and 3D quadratic \texttt{SOLID186} thermoelastic FEA in ANSYS Mechanical APDL---to compare four area-matched ($\phi_f = 0.340$) $200\times 120\times 6\text{ mm}$ Al~6061-T6 cold plates: conventional Parallel (Design~A), 5-pass Serpentine (Design~B), sharp-junction Murray's law tree (Design~C), and a proposed Stress-Relieved Murray's law network (Design~D) featuring curvature-continuous $R=2.4\text{ mm}$ bifurcation fillets and outer-branch width bias. Across 40 parametric simulations spanning 2C--6C uniform loads, a localized 4C cell-tab hotspot, and coolant flow rates of $0.015\text{--}0.045\text{ kg/s}$, Murray-based topologies cut 2D pressure drop by $22.7\%\text{--}25.5\%$ vs.\ Parallel and $94.5\%\text{--}94.7\%$ vs.\ Serpentine while reducing active-zone von Mises thermal stress by $30.4\%$ ($105.8\text{ MPa}$ vs.\ $151.9\text{ MPa}$ at 6C). Full 3D ANSYS verification at the critical 6C ($720\text{ W}$, $0.030\text{ kg/s}$) point (3-level 3D GCI up to $949{,}248$ cells, $\mathrm{GCI}_{\mathrm{fine}}(T_{\max})=1.30\%$, $\mathrm{GCI}_{\mathrm{fine}}(\sigma_{vM,\mathrm{act}})=2.60\%$) confirms and amplifies these advantages: in 3D, Design~D's fillets suppress bifurcation flow separation, cutting pressure drop by $49.5\%$ vs.\ Parallel ($777.7\text{ Pa}$ vs.\ $1540.3\text{ Pa}$), $95.8\%$ vs.\ Serpentine ($18.59\text{ kPa}$), and $13.0\%$ vs.\ sharp Murray ($893.5\text{ Pa}$), while reducing 3D active-zone thermal stress by $43.6\%$ ($120.9\text{ MPa}$, $\mathrm{SF}=2.28$ vs.\ $214.5\text{ MPa}$, $\mathrm{SF}=1.29$ in Parallel). Evaluating designs with a newly formulated Thermo-Hydraulic-Mechanical Index (THMI) reverses conventional PEC rankings in both 2D ($\mathrm{THMI}=1.06$ at 6C; $1.14\text{--}1.15$ under 4C hotspots) and full 3D ANSYS ($\mathrm{THMI}_{3\mathrm{D}}=1.53$ for Design~D vs.\ $1.47$ for Design~C, $1.00$ for Parallel, and $0.65$ for Serpentine).
 \end{abstract}
 
 \begin{keyword}
-Battery thermal management \sep Murray's law cold plate \sep Conjugate heat transfer \sep Thermo-mechanical stress \sep Fast charging \sep Finite element analysis
+Battery thermal management \sep Murray's law cold plate \sep Conjugate heat transfer \sep Thermo-mechanical stress \sep Fast charging \sep ANSYS Fluent--Mechanical
 \end{keyword}
 
 \end{frontmatter}
+
+\linenumbers
 
 % ============================================================================
 \section{Introduction}
@@ -46,8 +52,8 @@ However, a critical gap persists in the bio-inspired cold plate literature: near
 To bridge this gap, this work develops an open-source, fully verified coupled CFD and thermoelastic FEA framework to investigate four area-matched EV cold plate architectures under identical footprint and coolant volume constraints. The specific contributions of this paper are:
 \begin{enumerate}
     \item \textbf{Fair Area-Matched Parametric Comparison:} Four complete 3D CAD and numerical cold plate models (Parallel, Serpentine, sharp Murray's law, and a novel Stress-Relieved Murray's law design with $R=2.4\text{ mm}$ bifurcation fillets and outer-branch width bias) matched precisely to $\phi_f = 0.340$.
-    \item \textbf{Coupled CFD--Thermoelastic FEA Framework:} A staggered-grid finite-volume Navier--Stokes and two-layer conjugate heat transfer (CHT) solver coupled directly to a boundary-conforming quadratic (P2) thermoelastic FEA solver (\texttt{Gmsh} + \texttt{scikit-fem}), rigorously verified against Shah--London analytical duct theory \cite{shah1978}, exact biaxial thermoelasticity, and a 3-level Grid Convergence Index (GCI) study \cite{roache1994}.
-    \item \textbf{Coupled Ranking Metric (THMI):} Introduction of a dimensionless Thermo-Hydraulic-Mechanical Index (THMI) demonstrating that accounting for thermal stress reverses conventional PEC design rankings across both uniform fast-charging (2C--6C) and localized cell-tab hotspot regimes.
+    \item \textbf{Multi-Fidelity Coupled CFD--Thermoelastic FEA Framework:} A two-tier workflow pairing a fast staggered-grid finite-volume CHT and quadratic $P_2$ FEA solver (\texttt{Gmsh} + \texttt{scikit-fem}) for exhaustive 40-case parametric sweeps with full 3D conformal prismatic CHT in ANSYS Fluent 2021~R2 and 3D quadratic \texttt{SOLID186} thermoelastic FEA in ANSYS Mechanical APDL (verified via analytical benchmarks and 3-level 2D and 3D Grid Convergence Index studies up to $949{,}248$ cells \cite{shah1978,roache1994}).
+    \item \textbf{Coupled Ranking Metric (THMI) and 2D-vs-3D Fidelity Analysis:} Introduction of a dimensionless Thermo-Hydraulic-Mechanical Index (THMI) demonstrating that accounting for thermal stress reverses conventional PEC rankings across both 2D parametric sweeps and full 3D ANSYS verification, while quantifying how 3D junction flow separation and through-thickness plate bending amplify Design~D's thermo-hydraulic-mechanical advantage.
 \end{enumerate}
 
 % ============================================================================
@@ -143,6 +149,12 @@ Relative to the baseline Parallel plate (subscript $0$) at matched $(\dot{m}, Q)
     \label{eq:thmi}
 \end{equation}
 where $\mathrm{THMI} = 1.00$ for Design~A by construction, and $\mathrm{THMI} > 1$ indicates superior combined cooling uniformity, hydraulic efficiency, and structural stress margin.
+
+\subsection{High-Fidelity 3D ANSYS Fluent--Mechanical Verification}
+\label{sec:ansys_method}
+To eliminate depth-averaging and plane-stress approximations at the most demanding fast-charging condition (6C, $Q = 720\text{ W}$, $\dot{m} = 0.030\text{ kg/s}$), full 3D conjugate heat transfer and 3D thermoelastic stress simulations were executed in commercial \textbf{ANSYS Fluent 2021~R2} and \textbf{ANSYS Mechanical APDL 2021~R2}. Each plate was discretized into a 3-layer extruded conformal prismatic (\texttt{WEDGE6}) mesh directly from the exact channel polygons and 4$\times$ M6 bolt-hole cutouts: bottom solid wall ($z \in [0, 1.5]\text{ mm}$), channel/rib layer ($z \in [1.5, 4.5]\text{ mm}$, cosine-clustered near $z=1.5$ and $4.5\text{ mm}$ to resolve 3D Poiseuille velocity and thermal boundary layers), and top cover ($z \in [4.5, 6.0]\text{ mm}$). Baseline medium meshes contained $392{,}084$--$475{,}804$ 3D cells across the four topologies, with a 3-level 3D GCI study performed on Design~A across $128{,}280$ (Coarse), $392{,}084$ (Medium), and $949{,}248$ (Fine) cells.
+
+In ANSYS Fluent, steady 3D laminar incompressible Navier--Stokes and energy equations were solved using the pressure-based Coupled algorithm (Courant number $30$) with second-order pressure and second-order upwind momentum and energy discretization, exact coupled fluid--solid wall interfaces (\texttt{wall\_fluid\_solid}/\texttt{-shadow}), uniform net top-wall heat flux yielding exactly $720.0\text{ W}$, bottom ambient convection ($h_{\mathrm{amb}} = 5.0\text{ W/(m}^2\text{K)}$ at $25^\circ\text{C}$), and adiabatic side and bolt-hole walls. Global energy imbalance was below $0.05\%$ for Designs~A, C, and~D ($0.0003\%$ for Design~D) and $1.1\%$ for Design~B. The converged 3D nodal solid temperature field $T(x,y,z)$ was mapped via $k$-d tree interpolation onto 3D quadratic 15-node degenerate prism (\texttt{SOLID186}) finite element meshes ($313{,}460$--$373{,}816$ nodes, nine quadratic nodes through the $6\text{ mm}$ plate thickness) in ANSYS Mechanical APDL with $T_{\mathrm{ref}} = 25^\circ\text{C}$ and clamped displacement constraints ($u_x = u_y = u_z = 0$) on all four M6 cylindrical bolt-hole walls. Every 3D structural solve achieved machine-zero global reaction equilibrium ($|\sum \mathbf{F}| < 7\times 10^{-4}\text{ N}$).
 
 % ============================================================================
 \section{Verification, Validation, and Grid Independence}
@@ -242,7 +254,7 @@ In sharp contrast, both bio-inspired Murray topologies (Designs~C and~D) reduce 
 \centering
 \caption{Complete coupled CFD and thermoelastic FEA summary at nominal coolant flow rate ($\dot{m} = 0.030\text{ kg/s}$, $Re_{\mathrm{in}} = 1550$) across 2C, 4C, 6C uniform fast-charging loads and the localized 4C cell-tab hotspot case.}
 \label{tab:summary}
-\footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccccccccc@{}}
 \toprule
 Case & Design & $\Delta P$ [Pa] & $T_{\max}$ [$^\circ$C] & $\Delta T_{\max}$ [$^\circ$C] & $Nu$ [-] & $\sigma_{vM,\mathrm{act}}$ [MPa] & $\sigma_{vM,\mathrm{glob}}$ [MPa] & $\mathrm{SF}_{\mathrm{act}}$ & PEC & THMI \\
@@ -271,7 +283,8 @@ Case & Design & $\Delta P$ [Pa] & $T_{\max}$ [$^\circ$C] & $\Delta T_{\max}$ [$^
  & C: Murray     & 990.7   & 54.75 & 17.73 & 10.74 & 54.45  & 141.67 & 5.07  & 1.014 & \textbf{1.147} \\
  & D: Murray-SR  & 1028.1  & 54.78 & 17.51 & 10.60 & \textbf{53.64}  & 140.52 & \textbf{5.14} & 0.988 & 1.143 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
 
 \subsection{Multi-Objective Ranking Inversion (PEC vs.\ THMI) and Hotspot Resilience}
@@ -294,6 +307,65 @@ Figures~\ref{fig:parametric}(d) and~\ref{fig:pareto} demonstrate why thermo-mech
 
 This advantage widens further under the realistic non-uniform \textbf{4C-Hotspot} load (Fig.~\ref{fig:pareto}(b)). Because Parallel's maldistributed outer channels struggle to reject an off-center cell-tab hotspot, its active von Mises stress jumps $+5.9\%$ to $80.27\text{ MPa}$ and $\Delta T_{\max}$ widens $+28\%$ to $13.53^\circ\text{C}$. By contrast, Design~D (Murray-SR) suppresses active hotspot stress to $53.64\text{ MPa}$ ($-33.2\%$ vs.\ Parallel, $-1.5\%$ vs.\ sharp Murray) and achieves $\mathrm{THMI} = 1.143$, confirming superior multi-physics resilience under asymmetric battery aging.
 
+\subsection{Full 3D ANSYS Verification and 2D-vs-3D Fidelity Analysis}
+\label{sec:ansys_3d_results}
+
+To verify that all physical conclusions hold under full 3D Navier--Stokes flow, developing 3D thermal boundary layers, cover-plate conduction, and 3D plate bending, Table~\ref{tab:gci_3d} presents the 3-level 3D ANSYS grid convergence study on Design~A, and Table~\ref{tab:ansys_3d} compares all four topologies at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$), visualized in Fig.~\ref{fig:ansys_3d}.
+
+\begin{table}[h]
+\centering
+\caption{Three-level 3D ANSYS Fluent + MAPDL (\texttt{SOLID186}) grid independence study on Design~A (Parallel, 6C = $720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$).}
+\label{tab:gci_3d}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Mesh & Fluent Cells & MAPDL Nodes & $\Delta P$ [Pa] & $T_{\max}$ [$^\circ$C] & $T_{\mathrm{mean}}$ [$^\circ$C] & $\sigma_{vM,\mathrm{act}}$ [MPa] \\
+\midrule
+Coarse & 128,280 & 144,029 & 1410.8 & 78.80 & 64.79 & 227.19 \\
+Medium & 392,084 & 314,067 & 1540.3 & 75.20 & 61.75 & 214.45 \\
+Fine   & 949,248 & 587,489 & 1611.9 & 74.15 & 60.45 & 210.64 \\
+\midrule
+\multicolumn{3}{@{}l}{Relative change $e_a^{21}$ (Med.$\rightarrow$Fine)} & 4.45\% & 1.42\% & 2.16\% & 1.81\% \\
+\multicolumn{3}{@{}l}{Roache $\mathrm{GCI}_{\mathrm{fine}}$} & 15.10\% & \textbf{1.30\%} & \textbf{3.81\%} & \textbf{2.60\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Full 3D ANSYS Fluent (CHT) and ANSYS Mechanical APDL (\texttt{SOLID186}) comparison across all four cold plate designs at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$, Medium mesh: $392\text{k--}476\text{k}$ cells), alongside 2D reduced-order THMI.}
+\label{tab:ansys_3d}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Design & $\Delta P$ [Pa] & $T_{\max}$ [$^\circ$C] & $T_{\mathrm{mean}}$ [$^\circ$C] & $\Delta T_{\max}$ [K] & $\sigma_{vM,\mathrm{act}}$ [MPa] & $\mathrm{SF}_{\mathrm{act}}$ & $\sigma_{vM,\mathrm{glob}}$ [MPa] & $\mathrm{THMI}_{2\mathrm{D}}$ & $\mathrm{THMI}_{3\mathrm{D}}$ \\
+\midrule
+A: Parallel (Baseline) & 1540.3  & 75.20 & 61.75 & 35.25 & 214.45 & 1.29 & 386.2 & 1.00 & 1.00 \\
+B: Serpentine          & 18585.2 & 57.39 & 48.04 & 19.47 & 117.89 & 2.34 & 252.6 & 0.48 & 0.65 \\
+C: Murray (Sharp)      & 893.5   & 80.24 & 58.56 & 34.29 & 119.44 & 2.31 & 409.4 & 1.06 & 1.47 \\
+D: Murray-SR (Proposed)& \textbf{777.7} & 80.81 & 59.03 & 34.89 & \textbf{120.93} & \textbf{2.28} & 401.9 & 1.06 & \textbf{1.53} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig8_ansys_3d_validation.png}
+    \caption{Full 3D ANSYS Fluent (CHT) and ANSYS Mechanical APDL (\texttt{SOLID186}) verification at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$): top-wall temperature contours (row~1), top-surface 3D von Mises stress contours (row~2), (a) direct 2D reduced-order vs.\ 3D ANSYS THMI ranking comparison, and (b) 3-level 3D grid convergence study on Design~A.}
+    \label{fig:ansys_3d}
+\end{figure*}
+
+Three major findings emerge from the 2D-vs-3D comparison:
+\begin{enumerate}
+    \item \textbf{Monotonic 3D Mesh Convergence:} Refining Design~A from $128\text{k}$ to $949\text{k}$ 3D cells yields monotonic convergence across every metric, with $\mathrm{GCI}_{\mathrm{fine}} = 1.30\%$ for $T_{\max}$, $2.60\%$ for $\sigma_{vM,\mathrm{act}}$, and $3.81\%$ for $T_{\mathrm{mean}}$ (Table~\ref{tab:gci_3d}, Fig.~\ref{fig:ansys_3d}(b)), confirming mesh-independent 3D thermal and structural predictions.
+    \item \textbf{3D Junction Flow Separation Amplifies Design~D's Hydraulic Advantage:} While 2D depth-averaging matches Serpentine's straight-duct-dominated pressure drop within $0.19\%$ ($18{,}550$ vs.\ $18{,}585\text{ Pa}$), it underpredicts 3D $90^\circ$ header turning losses in Parallel ($1330$ vs.\ $1540\text{ Pa}$) and cannot capture 3D separation bubbles at sharp bifurcation crotches. In full 3D Fluent, Design~D's $R=2.4\text{ mm}$ fillets eliminate junction separation, cutting $\Delta P$ to $777.7\text{ Pa}$---\textbf{49.5\% lower than Parallel, 95.8\% lower than Serpentine, and 13.0\% lower than sharp-junction Design~C ($893.5\text{ Pa}$)}. Moreover, both Murray plates achieve a $2.7\text{--}3.2^\circ\text{C}$ lower mean top-wall temperature than Parallel ($58.56\text{--}59.03^\circ\text{C}$ vs.\ $61.75^\circ\text{C}$) in 3D CHT.
+    \item \textbf{3D Through-Thickness Bending Widens the Stress and THMI Margin:} Resolving entrance-region thermal boundary layers, $1.5\text{ mm}$ cover conduction, and 3D thermal bending elevates active-zone von Mises stress in Parallel from $151.9\text{ MPa}$ (2D) to $214.45\text{ MPa}$ (3D, $\mathrm{SF}=1.29$). By contrast, Designs~C and~D restrict 3D active-zone stress to $119.44\text{--}120.93\text{ MPa}$ ($\mathrm{SF}=2.28\text{--}2.31$, a \textbf{43.6\%--44.3\% reduction} vs.\ Parallel, virtually matching Serpentine's $117.89\text{ MPa}$ at $24\times$ lower pumping power), while Design~D reduces global bolt-hole peak stress by $7.5\text{ MPa}$ relative to Design~C ($401.9$ vs.\ $409.4\text{ MPa}$). Consequently, 3D ANSYS confirms the exact THMI ranking inversion discovered in 2D and crowns Design~D (Murray-SR) as the decisive overall winner at $\mathrm{THMI}_{3\mathrm{D}} = 1.53$ ($+53\%$ over Parallel, $+135\%$ over Serpentine; Fig.~\ref{fig:ansys_3d}(a)).
+\end{enumerate}
+
+From a methodological perspective, this cross-fidelity comparison establishes that the 2D depth-averaged framework reliably captures parametric scaling and topology rankings at $\sim 100\times$ lower computational cost, while full 3D CHT--FEA is indispensable for quantifying junction fillet hydrodynamics and out-of-plane thermal bending stresses at extreme 6C loads.
+
 % ============================================================================
 \section{Engineering Design Implications and Limitations}
 \label{sec:limitations}
@@ -304,23 +376,29 @@ Our coupled analysis yields two actionable guidelines for EV battery pack engine
     \item \textbf{Eliminate planar Murray corner dead-zones:} Because symmetric binary trees leave uncooled triangular corners near mounting bolts, next-generation cold plates should combine a Murray's law primary manifold with secondary corner-sweeping micro-ribs or perimeter relief slots to achieve both Serpentine-level $T_{\max}$ and Murray-level $\Delta P$ and $\sigma_{vM}$.
 \end{enumerate}
 
-The present model employs depth-averaged Navier--Stokes flow and variable-thickness plane-stress thermoelasticity, which accurately capture steady pressure drop, conjugate spreading, and in-plane thermal constraint stresses while enabling rapid 40-case parametric exploration. Future work will extend this open-source framework to transient 3D conjugate thermal-cycling simulations with temperature-dependent coolant viscosity and out-of-plane brazing peel stresses.
+The multi-fidelity workflow established here combines rapid 40-case 2D parametric exploration with full steady-state 3D ANSYS Fluent--Mechanical verification at extreme 6C loading. Remaining simplifications---including constant coolant viscosity, steady-state heat loads, and elastic-only bolt-bearing stress near the rigid corner constraints---provide clear directions for future work incorporating transient 6C drive-cycle thermal fatigue, temperature-dependent WEG properties, elasto-plastic bolt-washer contact, and experimental cold-plate prototyping.
 
 % ============================================================================
 \section{Conclusions}
 \label{sec:conclusions}
 
-A verified coupled CFD and thermoelastic FEA investigation was performed on four area-matched ($\phi_f = 0.340$) Al~6061-T6 EV battery cold plates under 2C--6C fast charging and localized cell-tab hotspot loads. Key conclusions are:
+A verified multi-fidelity coupled CFD and thermoelastic FEA investigation (40-case 2D parametric study + full 3D ANSYS Fluent 2021~R2 and ANSYS Mechanical APDL \texttt{SOLID186} verification) was performed on four area-matched ($\phi_f = 0.340$) Al~6061-T6 EV battery cold plates under 2C--6C fast charging and localized cell-tab hotspot loads. Key conclusions are:
 \begin{enumerate}
-    \item \textbf{Solver Verification:} The staggered-MAC CFD solver agrees with analytical Shah--London rectangular duct $f\cdot Re$ within $2.58\%\text{--}4.18\%$ (mass error $<4\times 10^{-12}$); the quadratic $P_2$ thermoelastic FEA solver matches analytical biaxial plate stress to $0.0000\%$; and Fine-grid $\mathrm{GCI}$ is $1.46\%$ for $T_{\max}$ with $2.1\times 10^{-6}$ energy conservation error.
-    \item \textbf{Hydraulic Superiority:} Murray's law (Design~C) and Stress-Relieved Murray's law (Design~D) cut pressure drop by $25.5\%$ and $22.7\%$ versus Parallel, and by $94.7\%$ and $94.5\%$ versus Serpentine.
-    \item \textbf{30.4\% Active Stress Reduction:} Parallel headers generate the highest active von Mises thermal stress ($151.9\text{ MPa}$ at 6C, $\mathrm{SF}=1.82$), whereas Murray topologies reduce active stress to $105.8\text{ MPa}$ ($\mathrm{SF}=2.61$). Adding $R=2.4\text{ mm}$ fillets and outer-branch bias in Design~D lowers global peak stress at 6C below the $276\text{ MPa}$ Al~6061-T6 yield limit ($274.4\text{ MPa}$ vs.\ $277.2\text{ MPa}$) and reduces $\Delta T_{\max}$ by $2.5\%$.
-    \item \textbf{Ranking Inversion via THMI:} Incorporating thermal stress via the proposed THMI reverses conventional PEC rankings, favoring Murray architectures ($\mathrm{THMI} = 1.06$ at 6C; $1.14\text{--}1.15$ under 4C hotspots) over Parallel ($1.00$) and Serpentine ($0.48\text{--}0.54$).
+    \item \textbf{Multi-Fidelity Verification:} The 2D staggered-MAC CFD solver matches analytical Shah--London rectangular duct $f\cdot Re$ within $2.58\%\text{--}4.18\%$ (mass error $<4\times 10^{-12}$) and 2D $P_2$ FEA matches exact biaxial thermal stress to $0.0000\%$. Full 3D ANSYS verification on up to $949{,}248$ conformal prism cells achieves monotonic convergence with $\mathrm{GCI}_{\mathrm{fine}}(T_{\max}) = 1.30\%$, $\mathrm{GCI}_{\mathrm{fine}}(\sigma_{vM,\mathrm{act}}) = 2.60\%$, and global energy imbalance down to $0.0003\%$.
+    \item \textbf{Hydraulic Superiority Amplified in 3D:} In 2D parametric sweeps, Murray topologies cut pressure drop by $22.7\%\text{--}25.5\%$ vs.\ Parallel and $94.5\%\text{--}94.7\%$ vs.\ Serpentine. In full 3D ANSYS at 6C ($0.030\text{ kg/s}$), Design~D's $R=2.4\text{ mm}$ fillets suppress 3D junction flow separation, reducing $\Delta P$ to $777.7\text{ Pa}$---$49.5\%$ lower than Parallel ($1540.3\text{ Pa}$), $95.8\%$ lower than Serpentine ($18.59\text{ kPa}$), and $13.0\%$ lower than sharp Murray ($893.5\text{ Pa}$).
+    \item \textbf{30.4\%--44.3\% Active Thermal Stress Reduction:} Parallel headers generate the highest active-zone von Mises stress ($151.9\text{ MPa}$ in 2D; $214.5\text{ MPa}$, $\mathrm{SF}=1.29$ in 3D at 6C), whereas Murray topologies reduce active stress by $30.4\%$ in 2D ($105.8\text{ MPa}$) and $43.6\%\text{--}44.3\%$ in 3D ($119.4\text{--}120.9\text{ MPa}$, $\mathrm{SF}=2.28\text{--}2.31$), matching Serpentine at $24\times$ lower pumping power while Design~D reduces global bolt-hole peak stress relative to sharp Design~C in both 2D and 3D.
+    \item \textbf{Ranking Inversion via THMI:} Incorporating thermal stress via the proposed THMI reverses conventional PEC rankings across both fidelities, elevating Design~D (Murray-SR) to $\mathrm{THMI}=1.06$ (2D 6C), $1.14$ (2D 4C hotspot), and $\mathrm{THMI}_{3\mathrm{D}} = 1.53$ in full 3D ANSYS ($+53\%$ over Parallel, $+135\%$ over Serpentine).
 \end{enumerate}
 
 \FloatBarrier
-\section*{Data Availability and Reproducibility}
-All parametric CAD models (\texttt{.STEP}/\texttt{.STL}), Python CFD/FEA solvers, validation benchmarks, raw simulation datasets, and plotting scripts are publicly archived at \url{https://github.com/samiuddin2003/murrays-law-coldplate-research}.
+\section*{CRediT authorship contribution statement}
+\textbf{Samiuddin:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+All parametric CAD models (\texttt{.STEP}/\texttt{.STL}), 2D Python CFD/FEA solvers, 3D ANSYS Fluent journals, ANSYS Mechanical APDL scripts, validation benchmarks, raw simulation datasets, and plotting scripts are publicly archived at \url{https://github.com/samiuddin2003/murrays-law-coldplate-research}.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}

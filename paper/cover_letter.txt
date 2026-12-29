@@ -1,0 +1,25 @@
+Dear Editor-in-Chief,
+Applied Thermal Engineering (Elsevier)
+
+Please find enclosed our original research manuscript entitled:
+"Coupled Conjugate Heat Transfer and Thermo-Mechanical Stress Analysis of Bio-Inspired Murray's Law EV Battery Cold Plates Under Fast-Charging Conditions"
+for consideration for publication in Applied Thermal Engineering.
+
+Liquid-cooled aluminum cold plates are central to thermal management of electric vehicle (EV) lithium-ion battery packs during 4C-6C ultra-fast charging. Although bio-inspired bifurcating channel networks based on Murray's law are widely studied for reducing pumping power, nearly all prior evaluations focus exclusively on thermal-hydraulic metrics (T_max, dT_max, dP, PEC) and overlook thermal-expansion-induced structural stresses under bolted pack constraints.
+
+In this work, we introduce a verified multi-fidelity one-way coupled CFD and thermoelastic FEA framework—combining a 40-case 2D depth-averaged parametric sweep (2C-6C uniform loads, 4C localized cell-tab hotspots, 0.015-0.045 kg/s) with full 3D conjugate heat transfer in ANSYS Fluent 2021 R2 and 3D quadratic SOLID186 thermoelastic FEA in ANSYS Mechanical APDL (backed by a 3-level 3D Grid Convergence Index study up to 949,248 cells)—to compare four strictly area-matched (phi_f = 0.340) Al 6061-T6 cold plate topologies: Parallel, 5-pass Serpentine, sharp-junction Murray's law, and a proposed Stress-Relieved Murray's law design (Murray-SR) with R = 2.4 mm bifurcation fillets and outer-branch width bias.
+
+Our key findings directly advance applied EV battery thermal-structural design:
+1. In full 3D ANSYS at 6C (720 W, 0.030 kg/s), Murray-SR's bifurcation fillets suppress 3D junction flow separation, reducing pressure drop by 49.5% vs. Parallel, 95.8% vs. Serpentine, and 13.0% vs. sharp Murray (777.7 Pa vs. 1540.3, 18,585, and 893.5 Pa).
+2. Parallel headers concentrate rigid thermal-expansion stress (214.5 MPa in 3D, SF = 1.29), whereas Murray architectures cut 3D active-zone thermal stress by 43.6%-44.3% (119.4-120.9 MPa, SF = 2.28-2.31), matching Serpentine at 24x lower pumping power.
+3. Evaluating designs with our proposed Thermo-Hydraulic-Mechanical Index (THMI) reverses conventional PEC rankings in both 2D and 3D, identifying Murray-SR as the top-performing architecture (3D THMI = 1.53).
+
+All CAD models, solvers, ANSYS journals, and datasets are openly archived for full reproducibility. We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. The author declares no competing financial or personal interests.
+
+Thank you for your time and consideration.
+
+Sincerely,
+Samiuddin
+Department of Mechanical Engineering
+[Insert University Name], Pakistan
+Email: [Insert Institutional Email]

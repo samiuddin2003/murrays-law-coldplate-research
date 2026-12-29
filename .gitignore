@@ -13,3 +13,14 @@ paper/*.fdb_latexmk
 paper/*.spl
 paper/preview_*.png
 results/*.npz
+ansys_3d/meshes/
+ansys_3d/runs/
+ansys_3d/ColdPlate_3D_ANSYS_files/
+ansys_3d/*.wbpj
+ansys_3d/wb_build.log
+Ansys Simulations/
+*.h5
+*.rst
+*.msh
+*.cdb
+*.npy

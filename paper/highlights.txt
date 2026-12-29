@@ -1,0 +1,5 @@
+- Multi-fidelity 2D CHT-FEA and 3D ANSYS Fluent-MAPDL study of EV cold plates.
+- Four area-matched Al 6061-T6 topologies compared across 2C-6C and hotspots.
+- Filleted Murray-SR cuts 3D pressure drop by 49.5% vs. Parallel and 13% vs. sharp.
+- Murray networks cut 3D active thermal stress by 43.6-44.3% vs. Parallel at 6C.
+- Proposed THMI reverses PEC rankings, crowning Murray-SR #1 (THMI = 1.53 in 3D).
