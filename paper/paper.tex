@@ -367,12 +367,19 @@ D: Murray-SR (Proposed)& \textbf{777.7} & 80.81 & 59.03 & 34.89 & \textbf{120.93
 
 \begin{figure*}[!t]
     \centering
+    \includegraphics[width=0.95\textwidth]{../figures/fig9_ansys_3d_isometric.png}
+    \caption{Native 3D isometric ANSYS Fluent~2021~R2 (CFD-Post) visualizations of all four area-matched Al~6061-T6 cold plate assemblies at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$), showing translucent 3D solid temperature contours ($305\text{--}354\text{ K}$), $4\times$ M6 corner mounting bores, and internal 3D coolant velocity streamlines ($0\text{--}1.2\text{ m/s}$).}
+    \label{fig:ansys_3d_iso}
+\end{figure*}
+
+\begin{figure*}[!t]
+    \centering
     \includegraphics[width=0.95\textwidth]{../figures/fig8_ansys_3d_validation.png}
     \caption{Full 3D ANSYS Fluent (CHT) and ANSYS Mechanical APDL (\texttt{SOLID186}) verification at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$): top-wall temperature contours (row~1), top-surface 3D von Mises stress contours (row~2), (a) direct 2D reduced-order vs.\ 3D ANSYS THMI ranking comparison, and (b) 3-level 3D grid convergence study on Design~A.}
     \label{fig:ansys_3d}
 \end{figure*}
 
-Three major findings emerge from the 2D-vs-3D comparison:
+Three major findings emerge from the 2D-vs-3D comparison (visualized in native 3D ANSYS CFD-Post in Fig.~\ref{fig:ansys_3d_iso} and quantitatively compared in Fig.~\ref{fig:ansys_3d}):
 \begin{enumerate}
     \item \textbf{Monotonic 3D Mesh Convergence:} Refining Design~A from $128\text{k}$ to $949\text{k}$ 3D cells yields monotonic convergence across every metric, with $\mathrm{GCI}_{\mathrm{fine}} = 1.30\%$ for $T_{\max}$, $2.60\%$ for $\sigma_{vM,\mathrm{act}}$, and $3.81\%$ for $T_{\mathrm{mean}}$ (Table~\ref{tab:gci_3d}, Fig.~\ref{fig:ansys_3d}(b)), confirming mesh-independent 3D thermal and structural predictions.
     \item \textbf{3D Junction Flow Separation Amplifies Design~D's Hydraulic Advantage:} While 2D depth-averaging matches Serpentine's straight-duct-dominated pressure drop within $0.19\%$ ($18{,}550$ vs.\ $18{,}585\text{ Pa}$), it underpredicts 3D $90^\circ$ header turning losses in Parallel ($1330$ vs.\ $1540\text{ Pa}$) and cannot capture 3D separation bubbles at sharp bifurcation crotches. In full 3D Fluent, Design~D's $R=2.4\text{ mm}$ fillets eliminate junction separation, cutting $\Delta P$ to $777.7\text{ Pa}$---\textbf{49.5\% lower than Parallel, 95.8\% lower than Serpentine, and 13.0\% lower than sharp-junction Design~C ($893.5\text{ Pa}$)}. Moreover, both Murray plates achieve a $2.7\text{--}3.2^\circ\text{C}$ lower mean top-wall temperature than Parallel ($58.56\text{--}59.03^\circ\text{C}$ vs.\ $61.75^\circ\text{C}$) in 3D CHT.
