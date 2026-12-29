@@ -248,23 +248,6 @@ By contrast, Design~C (Murray's Law) smoothly divides momentum across three symm
     \label{fig:temp}
 \end{figure*}
 
-Figure~\ref{fig:temp} reveals the conjugate solid temperature fields at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$), and Table~\ref{tab:summary} compiles complete quantitative metrics across all 2C, 4C, 6C, and 4C-Hotspot cases. Design~B (Serpentine) delivers the lowest peak temperature ($T_{\max} = 42.8^\circ\text{C}$ at 4C; $60.6^\circ\text{C}$ at 6C) and tightest temperature spread ($\Delta T_{\max} = 20.0^\circ\text{C}$ at 6C, $Nu = 18.65$) because its high-velocity channel sweeps close to all four plate edges. Design~A (Parallel) achieves $T_{\max} = 45.5^\circ\text{C}$ at 4C and $66.1^\circ\text{C}$ at 6C ($\Delta T_{\max} = 21.3^\circ\text{C}$, $Nu = 11.59$).
-
-Crucially, Fig.~\ref{fig:temp} exposes an inherent geometric limitation of planar binary Murray trees (Designs~C and~D): while the central battery zone ($x\in[50,150]\text{ mm}$) is cooled efficiently to $\sim 52\text{--}58^\circ\text{C}$, the V-shaped inlet and outlet bifurcation envelopes leave four uncooled triangular corner regions where heat must conduct laterally through solid aluminum, raising corner peak temperature to $T_{\max} = 84.5^\circ\text{C}$ ($\Delta T_{\max} = 34.2^\circ\text{C}$) in Design~C. Introducing the outer-branch width bias in Design~D narrows $\Delta T_{\max}$ from $34.21^\circ\text{C}$ to $33.36^\circ\text{C}$ ($-2.5\%$) at 6C and from $17.11^\circ\text{C}$ to $16.68^\circ\text{C}$ at 4C without compromising hydraulic efficiency.
-
-\subsection{Coupled Thermo-Mechanical Stress and Structural Safety}
-
-\begin{figure*}[!t]
-    \centering
-    \includegraphics[width=0.88\textwidth]{../figures/fig5_thermal_stress.png}
-    \caption{FEA von Mises thermal stress contours $\sigma_{vM}(x,y)$ at 6C fast charging ($Q = 720\text{ W}$, $\dot{m} = 0.030\text{ kg/s}$) with 4$\times$ clamped M6 corner bolts. Zoomed insets compare the primary bifurcation junction of Design~C versus the $R=2.4\text{ mm}$ filleted junction of Design~D.}
-    \label{fig:stress}
-\end{figure*}
-
-The central finding of this study emerges from the coupled thermoelastic stress contours in Fig.~\ref{fig:stress} and Fig.~\ref{fig:parametric}(c). Despite having a lower peak temperature than the Murray plates, \textbf{Design~A (Parallel) suffers the highest active-zone von Mises thermal stress of all four designs}: $\sigma_{vM,\mathrm{act}} = 75.8\text{ MPa}$ at 4C and $151.9\text{ MPa}$ at 6C ($\mathrm{SF} = 1.82$, reducing Goodman-corrected Coffin--Manson fatigue life to $1.51\times 10^8$ cycles). Physically, Parallel's orthogonal $90^\circ$ header-to-channel junctions sit directly adjacent to the rigid corner bolt constraints, creating severe biaxial thermal-expansion restraint across the sharp header corners.
-
-In sharp contrast, both bio-inspired Murray topologies (Designs~C and~D) reduce active-zone von Mises thermal stress by \textbf{30.4\%} relative to Parallel---dropping $\sigma_{vM,\mathrm{act}}$ from $151.9\text{ MPa}$ to $105.9\text{ MPa}$ (Design~C) and $105.8\text{ MPa}$ (Design~D) at 6C ($\mathrm{SF} = 2.61$, infinite-life regime $>10^9$ cycles), matching the low active stress of Serpentine ($105.9\text{ MPa}$) without its $18\times$ pressure-drop penalty. Moreover, examining the \emph{global} peak von Mises stress (which occurs near the hot corner bolt-hole edges in Murray plates due to the corner dead-zones) reveals a decisive structural benefit of Design~D's fillets and outer-branch bias: at 6C, sharp Design~C reaches $\sigma_{vM,\mathrm{glob}} = 277.15\text{ MPa}$, slightly exceeding the Al~6061-T6 yield strength ($\sigma_y = 276\text{ MPa}$), whereas Design~D lowers global peak stress to $274.40\text{ MPa}$, restoring elastic margin below yield.
-
 \begin{table*}[!t]
 \centering
 \caption{Complete coupled CFD and thermoelastic FEA summary at nominal coolant flow rate ($\dot{m} = 0.030\text{ kg/s}$, $Re_{\mathrm{in}} = 1550$) across 2C, 4C, 6C uniform fast-charging loads and the localized 4C cell-tab hotspot case.}
@@ -301,6 +284,23 @@ Case & Design & $\Delta P$ [Pa] & $T_{\max}$ [$^\circ$C] & $\Delta T_{\max}$ [$^
 \end{tabular}%
 }
 \end{table*}
+
+Figure~\ref{fig:temp} reveals the conjugate solid temperature fields at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$), and Table~\ref{tab:summary} compiles complete quantitative metrics across all 2C, 4C, 6C, and 4C-Hotspot cases. Design~B (Serpentine) delivers the lowest peak temperature ($T_{\max} = 42.8^\circ\text{C}$ at 4C; $60.6^\circ\text{C}$ at 6C) and tightest temperature spread ($\Delta T_{\max} = 20.0^\circ\text{C}$ at 6C, $Nu = 18.65$) because its high-velocity channel sweeps close to all four plate edges. Design~A (Parallel) achieves $T_{\max} = 45.5^\circ\text{C}$ at 4C and $66.1^\circ\text{C}$ at 6C ($\Delta T_{\max} = 21.3^\circ\text{C}$, $Nu = 11.59$).
+
+Crucially, Fig.~\ref{fig:temp} exposes an inherent geometric limitation of planar binary Murray trees (Designs~C and~D): while the central battery zone ($x\in[50,150]\text{ mm}$) is cooled efficiently to $\sim 52\text{--}58^\circ\text{C}$, the V-shaped inlet and outlet bifurcation envelopes leave four uncooled triangular corner regions where heat must conduct laterally through solid aluminum, raising corner peak temperature to $T_{\max} = 84.5^\circ\text{C}$ ($\Delta T_{\max} = 34.2^\circ\text{C}$) in Design~C. Introducing the outer-branch width bias in Design~D narrows $\Delta T_{\max}$ from $34.21^\circ\text{C}$ to $33.36^\circ\text{C}$ ($-2.5\%$) at 6C and from $17.11^\circ\text{C}$ to $16.68^\circ\text{C}$ at 4C without compromising hydraulic efficiency.
+
+\subsection{Coupled Thermo-Mechanical Stress and Structural Safety}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{../figures/fig5_thermal_stress.png}
+    \caption{FEA von Mises thermal stress contours $\sigma_{vM}(x,y)$ at 6C fast charging ($Q = 720\text{ W}$, $\dot{m} = 0.030\text{ kg/s}$) with 4$\times$ clamped M6 corner bolts. Zoomed insets compare the primary bifurcation junction of Design~C versus the $R=2.4\text{ mm}$ filleted junction of Design~D.}
+    \label{fig:stress}
+\end{figure*}
+
+The central finding of this study emerges from the coupled thermoelastic stress contours in Fig.~\ref{fig:stress} and Fig.~\ref{fig:parametric}(c). Despite having a lower peak temperature than the Murray plates, \textbf{Design~A (Parallel) suffers the highest active-zone von Mises thermal stress of all four designs}: $\sigma_{vM,\mathrm{act}} = 75.8\text{ MPa}$ at 4C and $151.9\text{ MPa}$ at 6C ($\mathrm{SF} = 1.82$, reducing Goodman-corrected Coffin--Manson fatigue life to $1.51\times 10^8$ cycles). Physically, Parallel's orthogonal $90^\circ$ header-to-channel junctions sit directly adjacent to the rigid corner bolt constraints, creating severe biaxial thermal-expansion restraint across the sharp header corners.
+
+In sharp contrast, both bio-inspired Murray topologies (Designs~C and~D) reduce active-zone von Mises thermal stress by \textbf{30.4\%} relative to Parallel---dropping $\sigma_{vM,\mathrm{act}}$ from $151.9\text{ MPa}$ to $105.9\text{ MPa}$ (Design~C) and $105.8\text{ MPa}$ (Design~D) at 6C ($\mathrm{SF} = 2.61$, infinite-life regime $>10^9$ cycles), matching the low active stress of Serpentine ($105.9\text{ MPa}$) without its $18\times$ pressure-drop penalty. Moreover, examining the \emph{global} peak von Mises stress (which occurs near the hot corner bolt-hole edges in Murray plates due to the corner dead-zones) reveals a decisive structural benefit of Design~D's fillets and outer-branch bias: at 6C, sharp Design~C reaches $\sigma_{vM,\mathrm{glob}} = 277.15\text{ MPa}$, slightly exceeding the Al~6061-T6 yield strength ($\sigma_y = 276\text{ MPa}$), whereas Design~D lowers global peak stress to $274.40\text{ MPa}$, restoring elastic margin below yield.
 
 \subsection{Multi-Objective Ranking Inversion (PEC vs.\ THMI) and Hotspot Resilience}
 
