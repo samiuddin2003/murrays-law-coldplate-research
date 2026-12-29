@@ -1,4 +1,5 @@
 \documentclass[final,5p,times,twocolumn]{elsarticle}
+% For single-column peer-review submission with line numbers, use:
 % \documentclass[review,times]{elsarticle}
 
 \usepackage{amsmath,amssymb,amsfonts}
@@ -10,8 +11,17 @@
 \usepackage{multirow}
 \usepackage{float}
 \usepackage{placeins}
-\usepackage{lineno}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+% Balanced float placement for dense two-column figures and tables
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.78}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.78}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
 
 \journal{Applied Thermal Engineering}
 
@@ -22,7 +32,7 @@
 \title{Coupled Conjugate Heat Transfer and Thermo-Mechanical Stress Analysis of Bio-Inspired Murray's Law EV Battery Cold Plates Under Fast-Charging Conditions}
 
 \author[inst1]{Samiuddin\corref{cor1}}
-\cortext[cor1]{Corresponding author. Please update institutional email prior to Editorial Manager upload.}
+\cortext[cor1]{Corresponding author.}
 \ead{samiuddin@university.edu.pk}
 \affiliation[inst1]{organization={Department of Mechanical Engineering},
             country={Pakistan}}
@@ -36,8 +46,6 @@ Battery thermal management \sep Murray's law cold plate \sep Conjugate heat tran
 \end{keyword}
 
 \end{frontmatter}
-
-\linenumbers
 
 % ============================================================================
 \section{Introduction}
@@ -79,11 +87,12 @@ To ensure a strictly fair comparison, each design's characteristic channel width
 
 All four designs are exported as parametric 3D solid \texttt{.STEP} and \texttt{.STL} CAD assemblies via CadQuery directly from the same exact geometric primitives used by the CFD and FEA solvers. Table~\ref{tab:props} summarizes the Al~6061-T6 and 50/50 water--ethylene glycol (WEG) thermophysical and mechanical properties.
 
-\begin{table}[h]
+\begin{table}[!ht]
 \centering
 \caption{Thermophysical and mechanical properties of Al~6061-T6 solid plate and 50/50 water--ethylene glycol coolant at $25^\circ\text{C}$.}
 \label{tab:props}
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Property & Al 6061-T6 (Solid) & 50/50 WEG (Fluid) \\
@@ -97,7 +106,8 @@ Poisson's ratio $\nu$ [-] & 0.33 & --- \\
 Thermal expansion $\alpha$ [\si{10^{-6}/K}] & 23.6 & --- \\
 Yield strength $\sigma_y$ [\si{MPa}] & 276.0 & --- \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 % ============================================================================
@@ -169,11 +179,12 @@ Before executing the parametric study, both solvers were rigorously verified aga
     \label{fig:validation}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[!ht]
 \centering
 \caption{CFD analytical validation against Shah \& London (1978) rectangular duct $f\cdot Re$ at $Re=300$, $H_c=3.0\text{ mm}$.}
 \label{tab:val_cfd}
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}cccccc@{}}
 \toprule
 $w$ [mm] & $\alpha^*$ & $f\cdot Re_{\mathrm{num}}$ & $f\cdot Re_{\mathrm{exact}}$ & Error [\%] & Mass err. \\
@@ -182,16 +193,18 @@ $w$ [mm] & $\alpha^*$ & $f\cdot Re_{\mathrm{num}}$ & $f\cdot Re_{\mathrm{exact}}
 8.0  & 0.375 & 64.30 & 66.51 & 3.33 & $3.52\times 10^{-12}$ \\
 6.0  & 0.500 & 59.63 & 62.23 & 4.18 & $4.72\times 10^{-13}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 As shown in Table~\ref{tab:val_cfd} and Fig.~\ref{fig:validation}(a), the depth-averaged CFD solver matches the analytical Shah--London Poiseuille number within $2.58\%\text{--}4.18\%$ across all cold-plate channel aspect ratios ($\alpha^* \in [0.25, 0.50]$), with mass conservation residual below $4\times 10^{-12}$. For the thermoelastic FEA solver, a fully constrained Al~6061-T6 plate subjected to uniform $\Delta T = 30\text{ K}$ yields an exact analytical biaxial stress of $\sigma_{vM} = E\alpha\Delta T/(1-\nu) = 72.8078\text{ MPa}$; our quadratic $P_2$ solver reproduces $72.8078\text{ MPa}$ to $0.0000\%$ error.
 
-\begin{table}[h]
+\begin{table}[!ht]
 \centering
 \caption{Three-level CFD and FEA grid independence study on Design~D (4C, $360\text{ W}$, $\dot{m}=0.030\text{ kg/s}$). Global energy conservation error is $2.12\times 10^{-6}$ on the Fine grid.}
 \label{tab:gci}
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Mesh & CFD Cells & FEA Tris & $\Delta P$ [Pa] & $T_{\max}$ [$^\circ$C] & $\sigma_{vM,\mathrm{act}}$ [MPa] \\
@@ -202,7 +215,8 @@ Fine   & 34,560 & 46,508 & 1028.1 & 54.80 & 53.20 \\
 \midrule
 \multicolumn{3}{@{}l}{Roache $\mathrm{GCI}_{\mathrm{fine}}$} & 7.29\% & 1.46\% & 10.39\% \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Table~\ref{tab:gci} confirms monotonic grid convergence across all three resolutions, with Fine-grid $\mathrm{GCI}$ of $1.46\%$ on $T_{\max}$, $0.85\%$ on $\Delta T_{\max}$, and global energy balance residual of $2.12\times 10^{-6}$. The Fine discretization ($240\times 144$ CFD grid, $34\text{k--}41\text{k}$ $P_2$ FEA triangles) was therefore adopted for all 40 production simulations.
@@ -213,9 +227,9 @@ Table~\ref{tab:gci} confirms monotonic grid convergence across all three resolut
 
 \subsection{Flow Distribution and Hydraulic Resistance}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.96\textwidth]{../figures/fig3_cfd_velocity.png}
+    \includegraphics[width=0.92\textwidth]{../figures/fig3_cfd_velocity.png}
     \caption{Coolant velocity magnitude contours and streamlines at nominal flow rate $\dot{m} = 0.030\text{ kg/s}$ ($Re_{\mathrm{in}} = 1550$) across all four area-matched cold plates, highlighting the $18.7\times$ pressure-drop penalty of Design~B versus Murray's law topologies.}
     \label{fig:velocity}
 \end{figure*}
@@ -226,9 +240,9 @@ By contrast, Design~C (Murray's Law) smoothly divides momentum across three symm
 
 \subsection{Conjugate Thermal Performance Under 2C--6C Fast Charging}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.96\textwidth]{../figures/fig4_temperature_contours.png}
+    \includegraphics[width=0.88\textwidth]{../figures/fig4_temperature_contours.png}
     \caption{Solid cold plate surface temperature distributions $T_s(x,y)$ under ultra-fast 6C charging ($Q = 720\text{ W}$, $\dot{m} = 0.030\text{ kg/s}$). White outlines denote internal coolant channel walls.}
     \label{fig:temp}
 \end{figure*}
@@ -239,9 +253,9 @@ Crucially, Fig.~\ref{fig:temp} exposes an inherent geometric limitation of plana
 
 \subsection{Coupled Thermo-Mechanical Stress and Structural Safety}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.96\textwidth]{../figures/fig5_thermal_stress.png}
+    \includegraphics[width=0.88\textwidth]{../figures/fig5_thermal_stress.png}
     \caption{FEA von Mises thermal stress contours $\sigma_{vM}(x,y)$ at 6C fast charging ($Q = 720\text{ W}$, $\dot{m} = 0.030\text{ kg/s}$) with 4$\times$ clamped M6 corner bolts. Zoomed insets compare the primary bifurcation junction of Design~C versus the $R=2.4\text{ mm}$ filleted junction of Design~D.}
     \label{fig:stress}
 \end{figure*}
@@ -250,7 +264,7 @@ The central finding of this study emerges from the coupled thermoelastic stress 
 
 In sharp contrast, both bio-inspired Murray topologies (Designs~C and~D) reduce active-zone von Mises thermal stress by \textbf{30.4\%} relative to Parallel---dropping $\sigma_{vM,\mathrm{act}}$ from $151.9\text{ MPa}$ to $105.9\text{ MPa}$ (Design~C) and $105.8\text{ MPa}$ (Design~D) at 6C ($\mathrm{SF} = 2.61$, infinite-life regime $>10^9$ cycles), matching the low active stress of Serpentine ($105.9\text{ MPa}$) without its $18\times$ pressure-drop penalty. Moreover, examining the \emph{global} peak von Mises stress (which occurs near the hot corner bolt-hole edges in Murray plates due to the corner dead-zones) reveals a decisive structural benefit of Design~D's fillets and outer-branch bias: at 6C, sharp Design~C reaches $\sigma_{vM,\mathrm{glob}} = 277.15\text{ MPa}$, slightly exceeding the Al~6061-T6 yield strength ($\sigma_y = 276\text{ MPa}$), whereas Design~D lowers global peak stress to $274.40\text{ MPa}$, restoring elastic margin below yield.
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering
 \caption{Complete coupled CFD and thermoelastic FEA summary at nominal coolant flow rate ($\dot{m} = 0.030\text{ kg/s}$, $Re_{\mathrm{in}} = 1550$) across 2C, 4C, 6C uniform fast-charging loads and the localized 4C cell-tab hotspot case.}
 \label{tab:summary}
@@ -289,16 +303,16 @@ Case & Design & $\Delta P$ [Pa] & $T_{\max}$ [$^\circ$C] & $\Delta T_{\max}$ [$^
 
 \subsection{Multi-Objective Ranking Inversion (PEC vs.\ THMI) and Hotspot Resilience}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.96\textwidth]{../figures/fig6_parametric_curves.png}
+    \includegraphics[width=0.92\textwidth]{../figures/fig6_parametric_curves.png}
     \caption{Parametric trends across coolant flow rates and fast-charge C-rates: (a) pressure drop vs.\ $\dot{m}$; (b) peak plate temperature $T_{\max}$ vs.\ C-rate; (c) active peak von Mises thermal stress vs.\ C-rate; and (d) comparison of conventional thermal-hydraulic PEC against the proposed coupled THMI.}
     \label{fig:parametric}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.96\textwidth]{../figures/fig7_pareto_hotspot.png}
+    \includegraphics[width=0.92\textwidth]{../figures/fig7_pareto_hotspot.png}
     \caption{(a) Three-way Pareto front at 6C ($\Delta P$ vs.\ $\Delta T_{\max}$, marker size proportional to active $\sigma_{vM,\max}$ across $\dot{m} = 0.015\text{--}0.045\text{ kg/s}$); (b) localized 4C cell-tab hotspot comparison of $\Delta T_{\max}$ and active $\sigma_{vM,\max}$.}
     \label{fig:pareto}
 \end{figure*}
@@ -312,7 +326,7 @@ This advantage widens further under the realistic non-uniform \textbf{4C-Hotspot
 
 To verify that all physical conclusions hold under full 3D Navier--Stokes flow, developing 3D thermal boundary layers, cover-plate conduction, and 3D plate bending, Table~\ref{tab:gci_3d} presents the 3-level 3D ANSYS grid convergence study on Design~A, and Table~\ref{tab:ansys_3d} compares all four topologies at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$), visualized in Fig.~\ref{fig:ansys_3d}.
 
-\begin{table}[h]
+\begin{table}[!ht]
 \centering
 \caption{Three-level 3D ANSYS Fluent + MAPDL (\texttt{SOLID186}) grid independence study on Design~A (Parallel, 6C = $720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$).}
 \label{tab:gci_3d}
@@ -332,7 +346,7 @@ Fine   & 949,248 & 587,489 & 1611.9 & 74.15 & 60.45 & 210.64 \\
 }
 \end{table}
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering
 \caption{Full 3D ANSYS Fluent (CHT) and ANSYS Mechanical APDL (\texttt{SOLID186}) comparison across all four cold plate designs at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$, Medium mesh: $392\text{k--}476\text{k}$ cells), alongside 2D reduced-order THMI.}
 \label{tab:ansys_3d}
@@ -350,9 +364,9 @@ D: Murray-SR (Proposed)& \textbf{777.7} & 80.81 & 59.03 & 34.89 & \textbf{120.93
 }
 \end{table*}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
     \centering
-    \includegraphics[width=0.98\textwidth]{../figures/fig8_ansys_3d_validation.png}
+    \includegraphics[width=0.95\textwidth]{../figures/fig8_ansys_3d_validation.png}
     \caption{Full 3D ANSYS Fluent (CHT) and ANSYS Mechanical APDL (\texttt{SOLID186}) verification at 6C ($720\text{ W}$, $\dot{m}=0.030\text{ kg/s}$): top-wall temperature contours (row~1), top-surface 3D von Mises stress contours (row~2), (a) direct 2D reduced-order vs.\ 3D ANSYS THMI ranking comparison, and (b) 3-level 3D grid convergence study on Design~A.}
     \label{fig:ansys_3d}
 \end{figure*}
@@ -372,7 +386,7 @@ From a methodological perspective, this cross-fidelity comparison establishes th
 
 Our coupled analysis yields two actionable guidelines for EV battery pack engineers:
 \begin{enumerate}
-    \item \textbf{Do not optimize cold plates on PEC alone:} Orthogonal parallel headers appear attractive on thermal-hydraulic metrics but concentrate thermal-expansion stress ($151.9\text{ MPa}$ at 6C) near corner mounting constraints. Incorporating diagonal Murray-style load paths and $R\ge 2.4\text{ mm}$ bifurcation fillets cuts active stress by $>30\%$ while saving $\sim 23\%\text{--}26\%$ pumping energy.
+    \item \textbf{Do not optimize cold plates on PEC alone:} Orthogonal parallel headers appear attractive on thermal-hydraulic metrics but concentrate thermal-expansion stress ($151.9\text{ MPa}$ in 2D; $214.5\text{ MPa}$ in 3D at 6C) near corner mounting constraints. Incorporating diagonal Murray-style load paths and $R\ge 2.4\text{ mm}$ bifurcation fillets cuts active stress by $30\%\text{--}44\%$ while saving $23\%\text{--}50\%$ pumping energy.
     \item \textbf{Eliminate planar Murray corner dead-zones:} Because symmetric binary trees leave uncooled triangular corners near mounting bolts, next-generation cold plates should combine a Murray's law primary manifold with secondary corner-sweeping micro-ribs or perimeter relief slots to achieve both Serpentine-level $T_{\max}$ and Murray-level $\Delta P$ and $\sigma_{vM}$.
 \end{enumerate}
 
@@ -390,7 +404,6 @@ A verified multi-fidelity coupled CFD and thermoelastic FEA investigation (40-ca
     \item \textbf{Ranking Inversion via THMI:} Incorporating thermal stress via the proposed THMI reverses conventional PEC rankings across both fidelities, elevating Design~D (Murray-SR) to $\mathrm{THMI}=1.06$ (2D 6C), $1.14$ (2D 4C hotspot), and $\mathrm{THMI}_{3\mathrm{D}} = 1.53$ in full 3D ANSYS ($+53\%$ over Parallel, $+135\%$ over Serpentine).
 \end{enumerate}
 
-\FloatBarrier
 \section*{CRediT authorship contribution statement}
 \textbf{Samiuddin:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
 
